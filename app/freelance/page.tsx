@@ -9,22 +9,24 @@ import FooterLinks from '@/components/FooterLinks'
 import ContactForm from '@/components/ContactForm'
 import CurrencyToggle, { useFreelanceCurrency } from '@/components/FreelanceCurrency'
 import { projects, services } from './data'
+import type { ProjectScreenshot } from './data'
 
 const button = 'inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-hover)] px-4 py-3 text-sm font-medium transition-colors hover:bg-[var(--bg-hover)]'
 const card = 'rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 sm:p-6'
 const copy = 'font-sans text-sm sm:text-base leading-relaxed text-[var(--text-dim)]'
 
-function Screenshot({ folder, image, title }: { folder: string; image: string[]; title: string }) {
+function Screenshot({ folder, image: [filename, caption], title }: { folder: string; image: ProjectScreenshot; title: string }) {
   const [failed, setFailed] = useState(false)
-  const src = '/freelance-assets/' + folder + '/' + image[0] + '.webp'
+  const src = `/${folder}/${filename}`
+  const description = `${title} ${caption}`
   return (
     <figure className="min-w-0">
       {failed ? <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5 text-xs text-[var(--text-dim)]">Preview unavailable</div> :
-        <a href={src} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + title + ' ' + image[1]}>
+        <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${description}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={title + ' ' + image[1]} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block w-full max-h-[480px] object-contain rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]" />
+          <img src={src} alt={description} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block w-full max-h-[480px] object-contain rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]" />
         </a>}
-      <figcaption className="mt-2 text-xs text-[var(--text-dim)]">{image[1]}</figcaption>
+      <figcaption className="mt-2 text-xs text-[var(--text-dim)]">{caption}</figcaption>
     </figure>
   )
 }
