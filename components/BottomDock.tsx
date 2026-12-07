@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Home, FileText, Github, Linkedin, Download, BookOpen } from 'lucide-react'
+import { Home, FileText, Github, Linkedin, Download, BookOpen, BriefcaseBusiness } from 'lucide-react'
 
 type DockItem = {
   label: string
@@ -23,9 +23,13 @@ function XIcon() {
 const DOCK_ITEMS: DockItem[] = [
   {
     label: 'Home',
-    href: '#',
+    href: '/',
     icon: <Home size={20} />,
-    onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+  },
+  {
+    label: 'Freelance',
+    href: '/freelance',
+    icon: <BriefcaseBusiness size={20} />,
   },
   {
     label: 'Resume',
@@ -68,11 +72,11 @@ export default function BottomDock() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.9 }}
     >
-      <div className="dock-inner">
+      <div className="dock-inner max-w-[calc(100vw-12px)] !gap-1 !px-2 sm:!gap-2 sm:!px-5">
         {DOCK_ITEMS.map((item) => {
           const isExternal = item.href.startsWith('http') || item.href.startsWith('mailto:')
           const props: Record<string, unknown> = {
-            className: 'dock-icon',
+            className: 'dock-icon !w-[min(9.5vw,36px)] sm:!w-[42px]',
             'aria-label': item.label,
           }
 
