@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion'
 import { Home, FileText, Github, Linkedin, Download, BookOpen, ArrowUpRight, BriefcaseBusiness } from 'lucide-react'
-import CurrencyToggle from './FreelanceCurrency'
 
 // X (Twitter) icon - custom SVG since lucide doesn't have the new X logo
 function XIcon() {
@@ -33,10 +32,7 @@ export default function FooterLinks() {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5 }}
     >
-      <div className="flex items-end justify-between flex-wrap gap-3">
-        <h2 className="section-heading font-doto">Explore</h2>
-        <div className="flex flex-col items-end gap-1 mb-6"><span className="text-xs text-[var(--text-dim)]">Freelance pricing</span><CurrencyToggle /></div>
-      </div>
+      <h2 className="section-heading font-doto">Explore</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
         {FOOTER_LINKS.map((link, i) => {
           const isExternal = link.href.startsWith('http')

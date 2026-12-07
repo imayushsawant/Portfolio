@@ -4,15 +4,17 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Check, AlertCircle, Loader2 } from 'lucide-react'
 
-export default function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+const emptyForm = { name: '', email: '', package: '', message: '' }
+
+export default function ContactForm({ packages }: { packages?: string[] }) {
+  const [form, setForm] = useState(emptyForm)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [feedback, setFeedback] = useState('')
 
   const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xeepylyz'
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
@@ -33,6 +35,9 @@ export default function ContactForm() {
       const payload = new FormData()
       payload.append('name', form.name)
       payload.append('email', form.email)
+      if (packages?.includes(form.package)) {
+        payload.append('package', form.package)
+      }
       payload.append('message', form.message)
 
       const res = await fetch(endpoint, {
@@ -51,7 +56,7 @@ export default function ContactForm() {
 
       setStatus('sent')
       setFeedback('Message sent successfully! I will get back to you soon.')
-      setForm({ name: '', email: '', message: '' })
+      setForm(emptyForm)
 
       setTimeout(() => {
         setStatus('idle')
@@ -134,6 +139,29 @@ export default function ContactForm() {
               />
             </div>
           </div>
+
+          {packages?.length ? (
+            <div>
+              <label
+                htmlFor="inquiry-package"
+                className="block text-xs font-mono text-[var(--text-dim)] mb-1.5"
+              >
+                Package of interest (optional)
+              </label>
+              <select
+                id="inquiry-package"
+                name="package"
+                value={form.package}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text)] font-mono text-sm focus:outline-none focus:border-[var(--accent)] transition-colors"
+              >
+                <option value="">Select a package</option>
+                {packages.map(packageName => (
+                  <option key={packageName} value={packageName}>{packageName}</option>
+                ))}
+              </select>
+            </div>
+          ) : null}
 
           <div>
             <label

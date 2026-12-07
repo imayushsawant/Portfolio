@@ -14,6 +14,7 @@ import type { ProjectScreenshot } from './data'
 const button = 'inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-hover)] px-4 py-3 text-sm font-medium transition-colors hover:bg-[var(--bg-hover)]'
 const card = 'rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 sm:p-6'
 const copy = 'font-sans text-sm sm:text-base leading-relaxed text-[var(--text-dim)]'
+const packageNames = services.map(service => service.name)
 
 function Screenshot({ folder, image: [filename, caption], title }: { folder: string; image: ProjectScreenshot; title: string }) {
   const [failed, setFailed] = useState(false)
@@ -121,7 +122,7 @@ export default function FreelancePage() {
             ].map(([question, answer]) => <details key={question} className="group py-4"><summary className="flex justify-between items-center gap-3 cursor-pointer list-none text-sm font-medium">{question}<ChevronDown size={16} className="shrink-0 group-open:rotate-180"/></summary><p className={copy + ' mt-3'}>{answer}</p></details>)}
           </div>
         </section>
-        <ContactForm/>
+        <ContactForm packages={packageNames}/>
         <div className="flex flex-wrap gap-4 text-xs text-[var(--text-dim)]">
           <a href="tel:+918767903969" className="flex items-center gap-2 hover:text-[var(--accent)]"><Phone size={15}/> +91 8767903969</a>
           <a href="mailto:ayushvsawant@gmail.com" className="flex items-center gap-2 hover:text-[var(--accent)]"><Mail size={15}/> ayushvsawant@gmail.com</a>
