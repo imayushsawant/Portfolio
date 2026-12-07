@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Home, FileText, Github, Linkedin, Download, BookOpen, ArrowUpRight } from 'lucide-react'
+import { Home, FileText, Github, Linkedin, Download, BookOpen, ArrowUpRight, BriefcaseBusiness } from 'lucide-react'
+import CurrencyToggle from './FreelanceCurrency'
 
 // X (Twitter) icon - custom SVG since lucide doesn't have the new X logo
 function XIcon() {
@@ -13,7 +14,8 @@ function XIcon() {
 }
 
 const FOOTER_LINKS = [
-  { label: 'Home', href: '#', icon: <Home size={20} />, onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+  { label: 'Home', href: '/', icon: <Home size={20} /> },
+  { label: 'Freelance', href: '/freelance', icon: <BriefcaseBusiness size={20} /> },
   { label: 'Resume', href: '/resume.pdf', icon: <FileText size={20} /> },
   { label: 'Blog', href: 'https://blog.ayushsawant.dev', icon: <BookOpen size={20} /> },
   { label: 'GitHub', href: 'https://github.com/imayushsawant', icon: <Github size={20} /> },
@@ -31,7 +33,10 @@ export default function FooterLinks() {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5 }}
     >
-      <h2 className="section-heading font-doto">Explore</h2>
+      <div className="flex items-end justify-between flex-wrap gap-3">
+        <h2 className="section-heading font-doto">Explore</h2>
+        <div className="flex flex-col items-end gap-1 mb-6"><span className="text-xs text-[var(--text-dim)]">Freelance pricing</span><CurrencyToggle /></div>
+      </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
         {FOOTER_LINKS.map((link, i) => {
           const isExternal = link.href.startsWith('http')
@@ -47,18 +52,6 @@ export default function FooterLinks() {
           )
 
           const wrapperClass = "group block p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] hover:border-[var(--border-hover)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
-
-          if (link.onClick) {
-            return (
-              <button
-                key={link.label}
-                className={wrapperClass + " text-left w-full h-full cursor-pointer"}
-                onClick={link.onClick}
-              >
-                <CardContent />
-              </button>
-            )
-          }
 
           return (
             <a
