@@ -2,8 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export default function TopBar() {
+  const pathname = usePathname()
   const [time, setTime] = useState('')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [mounted, setMounted] = useState(false)
@@ -59,6 +62,10 @@ export default function TopBar() {
           <span>IN</span>
           <span>{time}</span>
         </div>
+        <nav aria-label="Main navigation" className="flex items-center gap-4">
+          <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className="hover:text-[var(--text)]">Home</Link>
+          <Link href="/freelance" aria-current={pathname === '/freelance' ? 'page' : undefined} className={pathname === '/freelance' ? 'text-[var(--accent)]' : 'hover:text-[var(--accent)]'}>Freelance</Link>
+        </nav>
         <button
           onClick={toggleTheme}
           className="text-[var(--text-dim)] hover:text-[var(--text)] transition-colors p-1.5 rounded-lg hover:bg-[var(--bg-hover)] cursor-pointer"
