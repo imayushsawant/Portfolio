@@ -57,6 +57,24 @@ const PROJECTS = [
     github: 'https://github.com/imayushsawant/axon',
     npm: 'https://www.npmjs.com/package/axon-llmrouter',
   },
+  {
+    title: 'Hound Web',
+    date: '11.2026 — ∞',
+    logo: '/logos/hound.svg',
+    description: [
+      'Built a job-search workspace for tracking applications, interview rounds, and follow-ups.',
+      'Connected interview prep notes, checklists, and résumé attachments to individual applications.',
+      'Built a public walkthrough with sample data and a signed-in workspace backed by Supabase.',
+    ],
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Clerk', 'Cloudflare R2'],
+    github: 'https://github.com/imayushsawant/Hound-Web',
+    demo: 'https://hound.ayushsawant.dev/',
+    screenshots: [
+      { src: '/hound/hound-workspace-applications-desktop.png', title: 'Application tracker', caption: 'Filter applications by stage and open a role to see its history and next steps.' },
+      { src: '/hound/hound-workspace-interview-prep-desktop.png', title: 'Interview prep', caption: 'Keep prep notes and checklists alongside the interview round they belong to.' },
+      { src: '/hound/hound-workspace-overview-desktop.png', title: 'Workspace overview', caption: 'See which interviews, follow-ups, and job board check-ins are coming up.' },
+    ],
+  },
 ]
 
 export default function Projects() {
