@@ -253,7 +253,7 @@ html:not(.light) .stack-list .invert-icon { filter: invert(1); }
 
 /* Profile and contact strip */
 .home-drawing { padding-top: 0; }
-.profile-spacer { height: clamp(60px, 10vw, 138px); }
+.profile-spacer { height: clamp(20px, 3vw, 32px); }
 .identity {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -320,9 +320,13 @@ html:not(.light) .stack-list .invert-icon { filter: invert(1); }
   font: 600 1.1rem/1 var(--font-script), cursive;
   transform: rotate(-7deg);
 }
-.intro { padding: 14px var(--inset) 24px; }
-.intro p { font: 1rem/1.65 var(--font-body), sans-serif; text-wrap: pretty; }
-.intro p + p { margin-top: 4px; }
+.intro {
+  padding: 14px var(--inset) 24px calc(var(--inset) + 1.1em);
+  list-style: disc;
+  font: 1rem/1.65 var(--font-body), sans-serif;
+  text-wrap: pretty;
+}
+.intro li + li { margin-top: 4px; }
 .text-link, .project-links a { display: inline-flex; align-items: center; gap: 6px; }
 .text-link { font-size: .76rem; padding-block: 6px; }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }

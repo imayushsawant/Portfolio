@@ -15,10 +15,10 @@ export default function Home() {
       <ProfileCard />
       <section className="panel" aria-labelledby="about-heading">
         <div className="panel-heading"><h2 id="about-heading"><LocalGreeting /></h2></div>
-        <div className="intro">
-          <p>I’m Ayush Sawant. I build web and mobile applications, from the interface to the services behind it.</p>
-          <p>My work spans full-stack development, generative AI, and distributed systems.</p>
-        </div>
+        <ul className="intro">
+          <li>I’m Ayush Sawant. I build web and mobile applications, from the interface to the services behind it.</li>
+          <li>My work spans full-stack development, generative AI, and distributed systems.</li>
+        </ul>
       </section>
       <GithubContributions />
       <Projects />
