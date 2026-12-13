@@ -52,7 +52,12 @@ export default function ProjectCard({ project, detailed }: { project: Project; d
         </div>
         {detailed && project.date && <small className="project-date">{project.date}</small>}
         <p>{project.summary}</p>
-        {project.metric && <p className="project-metric">{project.metric}</p>}
+        {project.metric && (
+          <p className="project-metric">
+            {project.metric}
+            {project.evaluationReport && <> <a href={project.evaluationReport} target="_blank" rel="noreferrer">Evaluation report</a></>}
+          </p>
+        )}
         <ul className="tags" aria-label="Technology stack">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
         <div className="project-links">
           <a href={project.github} target="_blank" rel="noreferrer"><Github size={15} /> {project.upstream ? 'GitHub fork' : 'Source'}</a>

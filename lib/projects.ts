@@ -9,6 +9,7 @@ export type Project = {
   title: string
   summary: string
   metric?: string
+  evaluationReport?: string
   date?: string
   logo?: string
   description: string[]
@@ -69,7 +70,8 @@ export const projects: Project[] = [
     id: 'axon',
     title: 'Axon',
     summary: 'A TypeScript SDK that routes prompts across OpenAI, Anthropic, and Gemini, with scoring and provider fallback.',
-    metric: 'Axon selected the expected model tier for 74% of 209 prompts in our routing evaluation.',
+    metric: 'Axon selected the expected model tier on 74.31% of 218 prompts.',
+    evaluationReport: 'https://github.com/imayushsawant/Axon/blob/main/eval_fresh_report.md',
     date: '09.2026 — ∞',
     logo: '/Axon-logo-initial.svg',
     description: [
