@@ -1,4 +1,26 @@
-export const projects = [
+export type ProjectScreenshot = {
+  src: string
+  title: string
+  caption: string
+}
+
+export type Project = {
+  id: string
+  title: string
+  summary: string
+  metric?: string
+  date?: string
+  logo?: string
+  description: string[]
+  tech: string[]
+  github: string
+  upstream?: string
+  demo?: string
+  npm?: string
+  screenshots?: ProjectScreenshot[]
+}
+
+export const projects: Project[] = [
   {
     id: 'atten-dance',
     title: 'Atten-Dance',
@@ -47,7 +69,7 @@ export const projects = [
     id: 'axon',
     title: 'Axon',
     summary: 'A TypeScript SDK that routes prompts across OpenAI, Anthropic, and Gemini, with scoring and provider fallback.',
-    metric: '608 npm downloads from 13 Nov to 12 Dec 2026',
+    metric: 'Axon selected the expected model tier for 74% of 209 prompts in our routing evaluation.',
     date: '09.2026 — ∞',
     logo: '/Axon-logo-initial.svg',
     description: [
@@ -60,16 +82,11 @@ export const projects = [
     tech: ['TypeScript', 'Node.js', 'OpenAI', 'Anthropic', 'Google Gemini', 'npm'],
     github: 'https://github.com/imayushsawant/axon',
     npm: 'https://www.npmjs.com/package/axon-llmrouter',
-    screenshots: [
-      { src: '/axon/npm-downloads.svg', title: 'npm downloads', caption: 'npm recorded 608 downloads from November 13 to December 12, 2026.' },
-      { src: '/axon/package-listing.png', title: 'Package listing', caption: 'The axon-llmrouter package, as listed on the jsDelivr npm mirror.' },
-    ],
   },
   {
     id: 'hound',
     title: 'Hound Web',
     summary: 'A job-search workspace that keeps applications, interview prep, documents, and follow-ups together.',
-    metric: null,
     date: '11.2026 — ∞',
     logo: '/logos/hound.svg',
     description: [
@@ -86,8 +103,33 @@ export const projects = [
       { src: '/hound/hound-workspace-overview-desktop.png', title: 'Workspace overview', caption: 'See which interviews, follow-ups, and job board check-ins are coming up.' },
     ],
   },
+  {
+    id: 'sentinel',
+    title: 'Sentinel',
+    summary: 'A security control plane that screens what an AI agent reads, checks what it tries to do, and shows which connected systems it can reach.',
+    description: [
+      'PromptShield flags suspicious input. ActionGate uses policy rules to allow, block, or hold proposed actions for human approval.',
+      'BreachPath visualizes what a compromised agent could reach. A tamper-evident audit log records policy decisions.',
+      'The demo uses simulated tools and data so decisions can be reviewed without triggering real actions.',
+    ],
+    tech: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Cytoscape.js', 'Docker'],
+    github: 'https://github.com/imayushsawant/sentinel',
+    upstream: 'https://github.com/ayushpatil0810/sentinel',
+  },
+  {
+    id: 'nexconnect',
+    title: 'NexConnect',
+    summary: 'A professional networking platform with a social feed, job applications, business partnerships, and event ticketing.',
+    description: [
+      'Members can create professional profiles, connect with people, apply for jobs, and track applications.',
+      'Companies can verify their work email or domain and use the marketplace and inbox to discuss partnership proposals.',
+      'Event organizers can register attendees, send tickets by email, and accept payments through Razorpay.',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Better Auth', 'Razorpay', 'Nodemailer'],
+    github: 'https://github.com/imayushsawant/nexconnect',
+    upstream: 'https://github.com/hirexitsocial/nexconnect',
+  },
 ]
 
-export type Project = (typeof projects)[number]
 const featuredIds = ['atten-dance', 'polloye', 'hound', 'axon']
 export const featuredProjects = featuredIds.flatMap(id => projects.filter(project => project.id === id))

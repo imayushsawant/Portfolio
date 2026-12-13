@@ -96,8 +96,11 @@ a { color: var(--accent); }
 .calendar-status { min-height: 142px; padding: 32px var(--inset); color: var(--text-dim); font-size: .8rem; }
 
 .project-entry {
-  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr);
   gap: 20px 32px; padding: 28px var(--inset); scroll-margin-block-start: 16px;
+}
+@media (min-width: 701px) {
+  .project-entry.with-gallery { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
 }
 .project-entry + .project-entry { border-top: 1px dashed var(--border-hover); }
 .project-entry:target { background: var(--surface-hover); }
@@ -159,7 +162,6 @@ html:not(.light) .stack-list .invert-icon { filter: invert(1); }
 .dock-icon:is(:hover,:focus-visible) .dock-tooltip { opacity: 1; }
 @media (max-width: 700px) {
   :root { --page-gutter: 24px; }
-  .project-entry { grid-template-columns: minmax(0,1fr); }
   .post-grid { grid-template-columns: 1fr; }
   .post-card { display: grid; grid-template-columns: minmax(70px,27%) 1fr; align-content: center; align-items: center; gap: 4px 14px; border-right: 0; }
   .post-card img { grid-row: span 2; align-self: center; }
