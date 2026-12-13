@@ -62,7 +62,7 @@ a { color: var(--accent); }
 .drawing > * {
   border-image: linear-gradient(var(--border), var(--border)) 1 / 1px 0 0 / 0 100vmax;
 }
-.drawing > *::before, .drawing > *::after {
+.drawing > :not(.profile-panel)::before, .drawing > :not(.profile-panel)::after {
   content: ''; position: absolute; z-index: 1; pointer-events: none; top: -6px;
   width: 11px; height: 11px;
   background: linear-gradient(var(--text-muted),var(--text-muted)) center/1px 100% no-repeat,
@@ -254,45 +254,23 @@ html:not(.light) .stack-list .invert-icon { filter: invert(1); }
 /* Profile and contact strip */
 .home-drawing { padding-top: 0; }
 .identity {
-  position: relative;
-  isolation: isolate;
   display: flex;
-  align-items: end;
+  align-items: center;
   gap: clamp(12px, 3vw, 26px);
-  padding: clamp(96px, 12vw, 156px) var(--inset) 18px;
-  overflow: hidden;
-}
-.identity-drawing {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--border-hover);
+  padding: clamp(32px, 6vw, 64px) var(--inset);
 }
 .identity-name { flex: 1; min-width: 0; }
 .identity-name h1 {
   font-size: clamp(1.65rem, 5vw, 3.55rem);
   line-height: 1.05;
   letter-spacing: -.06em;
-  border-top: 1px solid var(--border);
-  padding-block: 5px;
 }
-.identity-name p { border-top: 1px solid var(--border); font-size: .75rem; padding-block: 6px; }
-.portrait-frame {
-  position: relative;
+.identity-name p { font-size: .75rem; margin-top: 8px; }
+.profile-portrait {
   flex: 0 0 auto;
-  padding: 9px;
-  background: var(--bg);
-  border: 1px solid var(--border-hover);
-  outline: 1px dashed var(--border-hover);
-  outline-offset: 6px;
-}
-.portrait-frame img { width: clamp(70px, 10vw, 118px); aspect-ratio: 1; object-fit: cover; }
-.drawing-hatch {
-  height: 19px;
-  border-block: 1px solid var(--border);
-  background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--border) 6px 7px);
+  width: clamp(70px, 10vw, 118px);
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 .profile-contacts, .profile-socials { padding: 13px var(--inset); border-bottom: 1px solid var(--border); }
 .profile-contacts ul { display: grid; gap: 7px; }
@@ -332,11 +310,9 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .follow-note { position: absolute; right: calc(100% + 9px); bottom: calc(50% + 1px); }
 }
 @media (max-width: 700px) {
-  .portrait-frame { padding: 4px; outline-offset: 3px; }
-  .portrait-frame img { width: clamp(50px, 14vw, 82px); }
+  .profile-portrait { width: clamp(50px, 14vw, 82px); }
 }
 @media (max-width: 480px) {
   .header-tools kbd { display: none; }
-  .identity { padding-top: 76px; }
   .identity-name h1 { font-size: clamp(1.5rem, 6.4vw, 2rem); }
 }
