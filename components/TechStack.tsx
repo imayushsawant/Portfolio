@@ -19,6 +19,8 @@ const LANGUAGES: TechItem[] = [
 // Frontend
 const FRONTEND: TechItem[] = [
   { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+  { name: 'React Native', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactnative/reactnative-original.svg' },
+  { name: 'Expo', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/expo/expo-original.svg', invert: true },
   { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', invert: true },
   { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
   { name: 'Electron', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg' },
@@ -90,7 +92,7 @@ export default function TechStack() {
               loading="lazy"
             />
             {/* Tooltip */}
-            <span className="absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded text-[0.65rem] font-mono bg-[var(--bg-hover)] border border-[var(--border)] text-[var(--text)] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
+            <span className="absolute -top-9 left-1/2 hidden -translate-x-1/2 px-2 py-1 rounded text-[0.65rem] font-mono bg-[var(--bg-hover)] border border-[var(--border)] text-[var(--text)] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 sm:block">
               {tech.name}
             </span>
           </motion.div>
