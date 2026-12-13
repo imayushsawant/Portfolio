@@ -202,7 +202,7 @@ html.light ::selection {
 .tech-icon {
   width: 44px;
   height: 44px;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition: transform 0.2s ease;
   cursor: default;
   filter: brightness(0.9);
 }
@@ -217,11 +217,6 @@ html.light .tech-icon-invert {
 
 .tech-icon:hover {
   transform: scale(1.2) translateY(-2px);
-  filter: brightness(1.1);
-}
-
-html.light .tech-icon:hover {
-  filter: brightness(0.85);
 }
 
 /* ─── Project Card (Accordion) ──────────────────────────── */
