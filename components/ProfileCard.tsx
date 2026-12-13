@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Code2, Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { portfolioLinks } from './PortfolioLinks'
 
 const socials = [portfolioLinks.x, portfolioLinks.github, portfolioLinks.linkedin]
@@ -11,12 +11,12 @@ export default function ProfileCard() {
         <Image className="profile-portrait" priority src="/avatar.jpeg" alt="Ayush Sawant" width={118} height={118} />
         <div className="identity-name">
           <h1>Ayush Sawant</h1>
+          <p className="identity-title">Software Engineer</p>
           <p><a href={portfolioLinks.github.href}>@imayushsawant</a></p>
         </div>
       </div>
       <div className="profile-contacts">
         <ul aria-label="Contact details">
-          <li><span><Code2 size={15} /></span> Software engineer</li>
           <li><span><MapPin size={15} /></span> India</li>
           <li><span><Mail size={15} /></span> <a href="mailto:ayushvsawant@gmail.com">ayushvsawant@gmail.com</a></li>
         </ul>

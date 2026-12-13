@@ -266,6 +266,11 @@ html:not(.light) .stack-list .invert-icon { filter: invert(1); }
   letter-spacing: -.06em;
 }
 .identity-name p { font-size: .75rem; margin-top: 8px; }
+.identity-name .identity-title {
+  padding-block: 6px;
+  border-block: 1px solid var(--border);
+  color: var(--text-dim);
+}
 .profile-portrait {
   flex: 0 0 auto;
   width: clamp(70px, 10vw, 118px);
