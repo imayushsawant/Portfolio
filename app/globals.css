@@ -239,7 +239,7 @@ html.light .tech-icon:hover {
   align-items: center;
   padding: 20px 0;
   cursor: pointer;
-  gap: 18px;
+  gap: 8px;
   user-select: none;
 }
 
@@ -261,6 +261,31 @@ html.light .tech-icon:hover {
 .project-info {
   flex: 1;
   min-width: 0;
+}
+
+.project-toggle {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.project-chevron {
+  color: var(--text-dim);
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.project-toggle[aria-expanded='true'] .project-chevron {
+  transform: rotate(180deg);
+}
+
+.project-title,
+.project-date {
+  display: block;
 }
 
 .project-title {
@@ -318,6 +343,80 @@ html.light .tech-icon:hover {
   color: var(--text-dim);
   line-height: 1.85;
   font-family: var(--font-body), sans-serif;
+}
+
+.project-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: clamp(16px, 3vw, 28px);
+  margin-bottom: 24px;
+}
+
+.project-showcase-controls {
+  grid-column: 2;
+  align-self: center;
+}
+
+.project-showcase-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-showcase-steps button {
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.project-showcase-steps button:hover {
+  background: var(--bg-hover);
+}
+
+.project-showcase-steps button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.project-showcase-controls p {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font: 0.975rem/1.55 var(--font-body), sans-serif;
+}
+
+.project-showcase-image {
+  position: relative;
+  grid-area: 1 / 1;
+  display: block;
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--border-hover);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.project-showcase-image img {
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.project-showcase-zoom {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 6px;
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.project-item :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .tech-tag {
@@ -520,6 +619,15 @@ html.light .dock-icon:hover {
 
   .project-body-inner {
     padding-left: 0;
+  }
+
+  .project-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .project-showcase-controls {
+    grid-column: 1;
   }
 
   .tech-grid {

@@ -13,11 +13,15 @@ const PROJECTS = [
       'Designed normalized relational data models with PostgreSQL and Drizzle ORM',
       'Implemented Google OAuth via Better Auth for secure authentication',
       'Built attendance analytics, skip-limit calculations, recovery planning, and scenario-based attendance prediction',
-      'Clean, responsive UI with real-time data updates',
     ],
     tech: ['React', 'TypeScript', 'Express.js', 'PostgreSQL', 'Drizzle ORM', 'Better Auth'],
     github: 'https://github.com/imayushsawant/atten-dance',
     demo: 'https://atten-dance.ayushsawant.dev/',
+    screenshots: [
+      { src: '/Attendance/03-dashboard-desktop.png', title: 'Attendance dashboard', caption: 'Review attendance by subject and spot courses that are approaching the minimum.' },
+      { src: '/Attendance/06-scenario-simulator-desktop.png', title: 'Scenario simulator', caption: 'Try out classes you might attend or skip and see how each choice affects your attendance.' },
+      { src: '/Attendance/05-calendar-desktop.png', title: 'Attendance calendar', caption: 'Check recorded attendance against the date of each class.' },
+    ],
   },
   {
     title: 'Polloye',
@@ -32,6 +36,11 @@ const PROJECTS = [
     tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Docker', 'Azure'],
     github: 'https://github.com/imayushsawant/polloye',
     demo: 'https://polloye.ayushsawant.dev/',
+    screenshots: [
+      { src: '/Polloye/05-desktop-host-analytics.png', title: 'Host analytics', caption: 'After a live round, see how the room answered each question.' },
+      { src: '/Polloye/03-desktop-quiz-builder.png', title: 'Quiz builder', caption: 'Set the questions, answer choices, images, and time limits for a session.' },
+      { src: '/Polloye/04-mobile-live-quiz.png', title: 'Live question', caption: 'Players submit an answer before the question timer runs out.' },
+    ],
   },
   {
     title: 'Axon',
