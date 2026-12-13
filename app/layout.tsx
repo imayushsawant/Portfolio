@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { JetBrains_Mono, Inter, Caveat } from 'next/font/google'
 import '@fontsource-variable/doto'
 import BottomDock from '@/components/BottomDock'
+import SiteHeader from '@/components/SiteHeader'
 import './globals.css'
 
 // Primary monospace font
@@ -18,7 +19,7 @@ const inter = Inter({
   display: 'swap',
 })
 
-// Script/handwriting font for section headings
+// Handwriting for the social links annotation.
 const caveat = Caveat({
   subsets: ['latin'],
   variable: '--font-script',
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-mono antialiased overflow-x-hidden">
+        <SiteHeader />
         <main>{children}</main>
         <BottomDock />
       </body>

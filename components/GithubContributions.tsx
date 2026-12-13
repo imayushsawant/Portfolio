@@ -2,12 +2,11 @@
 
 import { cloneElement, useEffect, useState } from 'react'
 import { ActivityCalendar, type Activity } from 'react-activity-calendar'
-import { ArrowUpRight } from 'lucide-react'
 import { portfolioLinks } from './PortfolioLinks'
 
 const theme = {
-  light: ['#e5edf3', '#b9def4', '#76bce6', '#3594cb', '#086994'],
-  dark: ['#192b38', '#1c465f', '#246e93', '#469fc6', '#7dd3fc'],
+  light: ['#eeeeee', '#d2d2d2', '#a7a7a7', '#747474', '#414141'],
+  dark: ['#202020', '#323232', '#4a4a4a', '#676767', '#888888'],
 }
 const format = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dateLabel = (date: string) => format.format(new Date(date + 'T00:00:00Z'))
@@ -52,17 +51,14 @@ export default function GithubContributions() {
   }, [])
 
   return (
-    <section className="panel calendar-panel" aria-labelledby="github-heading">
-      <div className="panel-heading">
-        <h2 id="github-heading">GitHub contributions</h2>
-        <a href={portfolioLinks.github.href} target="_blank" rel="noreferrer" className="text-link">GitHub <ArrowUpRight size={14} /></a>
-      </div>
+    <section id="github-contributions" className="panel calendar-panel" aria-labelledby="github-heading">
+      <h2 className="sr-only" id="github-heading">GitHub contributions</h2>
       {days.length ? (
         <div className="calendar-body">
           <ActivityCalendar data={days} theme={theme} colorScheme={light ? 'light' : 'dark'}
             blockSize={12} blockMargin={2} blockRadius={0} fontSize={11}
             tooltips={{ activity: { text: activityLabel, hoverRestMs: 30 } }}
-            labels={{ totalCount: '{{count}} contributions · ' + dateLabel(days[0].date) + ' – ' + dateLabel(days[days.length - 1].date) }}
+            showTotalCount={false} showColorLegend={false}
             renderBlock={(block, day) => cloneElement(block, {
               tabIndex: activeDate === day.date ? 0 : -1,
               role: 'button',
@@ -81,9 +77,21 @@ export default function GithubContributions() {
               },
             })}
           />
+          <div className="calendar-caption">
+            <p>{days.reduce((count, day) => count + day.count, 0).toLocaleString('en-GB')} contributions, {dateLabel(days[0].date)} – {dateLabel(days[days.length - 1].date)}. Source{' '}
+              <a href={portfolioLinks.github.href} target="_blank" rel="noreferrer">GitHub</a>
+            </p>
+            <div className="calendar-scale" aria-hidden="true">
+              Less
+              {(light ? theme.light : theme.dark).map(color => <span key={color} style={{ backgroundColor: color }} />)}
+              More
+            </div>
+          </div>
           {selected && <p className="day-readout" role="status">{activityLabel(selected)}</p>}
         </div>
-      ) : <p className="calendar-status" role="status">{failed ? 'Activity is unavailable. Visit GitHub to view contributions.' : 'Loading activity…'}</p>}
+      ) : <p className="calendar-status" role="status">{failed
+        ? <>Activity is unavailable. <a href={portfolioLinks.github.href}>View contributions on GitHub</a>.</>
+        : 'Loading GitHub activity…'}</p>}
     </section>
   )
 }

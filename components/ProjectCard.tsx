@@ -7,6 +7,7 @@ import type { Project } from '@/lib/projects'
 
 export default function ProjectCard({ project, detailed }: { project: Project; detailed: boolean }) {
   const [selected, setSelected] = useState(0)
+  const [failedImages, setFailedImages] = useState<string[]>([])
   const slides = project.screenshots
   const slide = slides[selected]
 
@@ -32,8 +33,14 @@ export default function ProjectCard({ project, detailed }: { project: Project; d
       </div>
       <figure className="project-gallery" aria-label={project.title + ' screenshots'}>
         <a className="slide-image" href={slide.src} target="_blank" rel="noreferrer" aria-label={'Enlarge ' + slide.title}>
-          <Image src={slide.src} fill sizes="(max-width: 700px) 90vw, 480px" alt={slide.title + ' in ' + project.title} />
-          <span><Maximize2 size={14} /></span>
+          {failedImages.includes(slide.src) ? (
+            <p className="slide-fallback">Open {slide.title.toLowerCase()}</p>
+          ) : (
+            <Image key={slide.src} src={slide.src} unoptimized fill alt={slide.title + ' in ' + project.title}
+              loading={selected === 0 ? 'lazy' : 'eager'}
+              onError={() => setFailedImages(images => [...images, slide.src])} />
+          )}
+          <span aria-hidden="true"><Maximize2 size={14} /></span>
         </a>
         <figcaption>
           <span aria-live="polite">{slide.title}</span>

@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState, useEffect } from 'react'
-import { FolderOpen, Home, Moon, Sun } from 'lucide-react'
+import { useEffect } from 'react'
+import { FolderOpen, Home } from 'lucide-react'
 import { portfolioLinks as links } from './PortfolioLinks'
 
 const pages = [
@@ -16,8 +16,6 @@ const pages = [
 export default function BottomDock() {
   const pathname = usePathname()
   const router = useRouter()
-  const [light, setLight] = useState(false)
-  useEffect(() => setLight(document.documentElement.classList.contains('light')), [])
 
   useEffect(() => {
     if (pathname !== '/') return
@@ -28,14 +26,6 @@ export default function BottomDock() {
     window.addEventListener('hashchange', followResumeBookmark)
     return () => window.removeEventListener('hashchange', followResumeBookmark)
   }, [pathname, router])
-
-  function changeTheme() {
-    const next = !light
-    setLight(next)
-    document.documentElement.classList.toggle('light', next)
-    document.documentElement.classList.toggle('dark', !next)
-    localStorage.setItem('theme', next ? 'light' : 'dark')
-  }
 
   return (
     <nav className="bottom-dock" aria-label="Main navigation">
@@ -51,9 +41,6 @@ export default function BottomDock() {
             <Icon size={18} /><span className="dock-tooltip">{label}</span>
           </a>
         ))}
-        <button className="dock-icon" onClick={changeTheme} aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' theme'}>
-          {light ? <Moon size={18} /> : <Sun size={18} />}<span className="dock-tooltip">{light ? 'Dark theme' : 'Light theme'}</span>
-        </button>
       </div>
     </nav>
   )

@@ -61,7 +61,7 @@ const groups = [
 
 export default function TechStack() {
   return (
-    <section className="panel">
+    <section className="panel" id="stack">
       <div className="panel-heading"><h2>Stack</h2></div>
       <dl className="stack-list">
         {groups.map(group => (
