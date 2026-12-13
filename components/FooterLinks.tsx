@@ -15,7 +15,7 @@ function XIcon() {
 const FOOTER_LINKS = [
   { label: 'Home', href: '/', icon: <Home size={20} /> },
   { label: 'Freelance', href: '/freelance', icon: <BriefcaseBusiness size={20} /> },
-  { label: 'Resume', href: '/resume.pdf', icon: <FileText size={20} /> },
+  { label: 'Resume', href: '/#resume', icon: <FileText size={20} /> },
   { label: 'Blog', href: 'https://blog.ayushsawant.dev', icon: <BookOpen size={20} /> },
   { label: 'GitHub', href: 'https://github.com/imayushsawant', icon: <Github size={20} /> },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sawant-ayush/', icon: <Linkedin size={20} /> },

@@ -33,7 +33,7 @@ const DOCK_ITEMS: DockItem[] = [
   },
   {
     label: 'Resume',
-    href: '/resume.pdf',
+    href: '/#resume',
     icon: <FileText size={20} />,
   },
   {

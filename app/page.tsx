@@ -6,6 +6,7 @@ import ProfileCard from '@/components/ProfileCard'
 import GithubContributions from '@/components/GithubContributions'
 import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
+import Resume from '@/components/Resume'
 import ContactForm from '@/components/ContactForm'
 import FooterLinks from '@/components/FooterLinks'
 import BottomDock from '@/components/BottomDock'
@@ -23,6 +24,7 @@ export default function Home() {
         <GithubContributions />
         <TechStack />
         <Projects />
+        <Resume />
         <ContactForm />
         <FooterLinks />
       </div>
