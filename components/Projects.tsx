@@ -56,6 +56,10 @@ const PROJECTS = [
     tech: ['TypeScript', 'Node.js', 'OpenAI', 'Anthropic', 'Google Gemini', 'npm'],
     github: 'https://github.com/imayushsawant/axon',
     npm: 'https://www.npmjs.com/package/axon-llmrouter',
+    screenshots: [
+      { src: '/axon/npm-downloads.svg', title: 'npm downloads', caption: 'npm recorded 608 downloads from November 13 to December 12, 2026.' },
+      { src: '/axon/package-listing.png', title: 'Package listing', caption: 'The axon-llmrouter package, as listed on the jsDelivr npm mirror.' },
+    ],
   },
   {
     title: 'Hound Web',

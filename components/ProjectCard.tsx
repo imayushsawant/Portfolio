@@ -79,13 +79,12 @@ export default function ProjectCard({ project }: { project: Project }) {
             aria-controls={detailsId}
           >
             <span
-            className={`project-logo ${
-              project.title === 'Axon' ? 'p-0 overflow-hidden bg-black border-neutral-800' : ''
-            }`}
-            aria-hidden="true"
+              className={`project-logo ${
+                project.title === 'Axon' ? 'p-0 overflow-hidden bg-black border-neutral-800' : ''
+              }`}
+              aria-hidden="true"
             >
-            {project.logo.startsWith('/') ? (
-              // eslint-disable-next-line @next/next/no-img-element
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.logo}
                 alt=""
@@ -95,9 +94,6 @@ export default function ProjectCard({ project }: { project: Project }) {
                     : 'w-8 h-8 object-contain'
                 }
               />
-            ) : (
-              <span>{project.logo}</span>
-            )}
             </span>
             <span>
               <span className="project-title">{project.title}</span>
