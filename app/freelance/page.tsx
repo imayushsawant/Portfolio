@@ -3,8 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown, Download, Mail, Phone } from 'lucide-react'
-import TopBar from '@/components/TopBar'
-import BottomDock from '@/components/BottomDock'
 import FooterLinks from '@/components/FooterLinks'
 import ContactForm from '@/components/ContactForm'
 import CurrencyToggle, { useFreelanceCurrency } from '@/components/FreelanceCurrency'
@@ -36,7 +34,6 @@ export default function FreelancePage() {
   const { currency } = useFreelanceCurrency()
   return (
     <>
-      <TopBar />
       <div className="page-container">
         <section className="py-14 sm:py-20 border-b border-[var(--border)]">
           <p className="text-xs uppercase tracking-widest text-[var(--accent)] mb-5">Independent software development</p>
@@ -130,7 +127,6 @@ export default function FreelancePage() {
         </div>
         <FooterLinks/>
       </div>
-      <BottomDock/>
     </>
   )
 }

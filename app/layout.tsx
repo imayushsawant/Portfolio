@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { JetBrains_Mono, Inter, Caveat } from 'next/font/google'
+import '@fontsource-variable/doto'
+import BottomDock from '@/components/BottomDock'
 import './globals.css'
 
 // Primary monospace font
@@ -26,12 +28,12 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: 'Ayush Sawant',
   description:
-    'Full-Stack Software Engineer building high-performance, real-time web applications and distributed systems. Focused on scalable system architecture.',
+    'Ayush Sawant builds web and mobile applications and works with generative AI and distributed systems.',
   keywords: ['Ayush Sawant', 'Full Stack Developer', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Socket.IO', 'Kafka', 'Redis', 'Portfolio'],
   authors: [{ name: 'Ayush Sawant' }],
   openGraph: {
     title: 'Ayush Sawant',
-    description: 'Building high-performance web applications, one commit at a time.',
+    description: 'Full-stack web and mobile development, generative AI, and distributed systems.',
     type: 'website',
   },
 }
@@ -44,12 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${jetbrainsMono.variable} ${inter.variable} ${caveat.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -69,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-mono antialiased overflow-x-hidden">
         <main>{children}</main>
+        <BottomDock />
       </body>
     </html>
   )

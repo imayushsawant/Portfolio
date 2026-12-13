@@ -1,60 +1,28 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { MapPin } from 'lucide-react'
+import { ArrowDownRight, MapPin } from 'lucide-react'
+import { featuredProjects } from '@/lib/projects'
+import LocalGreeting from './LocalGreeting'
 
 export default function ProfileCard() {
   return (
-    <section className="pt-8 pb-4">
-      {/* Avatar + Name */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="profile-header"
-      >
-        <div className="avatar-wrapper">
-          <Image
-            src="/avatar.jpeg"
-            alt="Ayush Sawant"
-            width={88}
-            height={88}
-            priority
-          />
-        </div>
+    <header className="profile-panel">
+      <div className="identity">
         <div>
-          <h1 className="profile-name">Ayush Sawant</h1>
-          <p className="profile-username">@imayushsawant</p>
-          <p className="profile-location">
-            <MapPin size={14} />
-            India
-          </p>
+          <p className="greeting"><span aria-hidden="true" /><LocalGreeting /></p>
+          <h1>Ayush Sawant</h1>
+          <p className="profile-meta"><a href="https://github.com/imayushsawant">@imayushsawant</a><span><MapPin size={13} /> India</span></p>
         </div>
-      </motion.div>
-
-      {/* Bio */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.25 }}
-        className="bio-text space-y-4"
-      >
-        <p>
-          I&apos;m <strong>Ayush Sawant</strong>, a developer who builds full-stack products
-          end-to-end from database design to realtime systems to the UI on top.
-        </p>
-        <p>
-          A coder by day, problem-solver by night. Building high-performance,
-          utility-driven web applications one commit at a time.
-        </p>
-        <p>
-          When I&apos;m not at my keyboard, I&apos;m at gym or travelling.
-          Currently focused on mastering scalable system architecture and
-          engineering production-ready systems.
-        </p>
-        <p>Let&apos;s connect and collaborate!</p>
-      </motion.div>
-    </section>
+        <div className="portrait-frame">
+          <Image priority src="/avatar.jpeg" alt="Ayush Sawant" width={118} height={118} />
+        </div>
+      </div>
+      <div className="intro">
+        <p>I’m Ayush Sawant. I build web and mobile applications, from the interface to the services behind it.</p>
+        <p>My work spans full-stack development, generative AI, and distributed systems.</p>
+      </div>
+      <nav className="project-index" aria-label="Jump to a featured project">
+        {featuredProjects.map(project => <a key={project.id} href={'#' + project.id}>{project.title}<ArrowDownRight size={14} aria-hidden /></a>)}
+      </nav>
+    </header>
   )
 }
