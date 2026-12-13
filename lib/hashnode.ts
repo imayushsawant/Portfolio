@@ -1,94 +1,36 @@
-// Hashnode GraphQL API utility
-// Fetches blog posts at build time - zero runtime performance impact
+import Parser from 'rss-parser'
+import archive from './blog-archive.json'
 
-interface HashNodePost {
-  id: string
-  title: string
-  brief: string
+export const blogOrigin = 'https://blog.ayushsawant.dev'
+export const featuredSlugs = [
+  'building-polloye-architecture-decisions-and-the-bug-that-actually-taught-me-something',
+  'keeping-promises-in-javascript-unlike-real-life',
+  'how-a-browser-works-a-beginner-friendly-guide-to-browser-internals',
+]
+
+export type BlogPost = {
   slug: string
-  dateAdded: string
-  readTimeInMinutes: number
-  tags: Array<{ name: string }>
+  title: string
+  date: string
+  cover: string | null
 }
 
-interface HashnodeResponse {
-  data: {
-    publication: {
-      posts: {
-        edges: Array<{
-          node: HashNodePost
-        }>
-      }
-    }
-  }
-}
-
-const HASHNODE_GRAPHQL = 'https://gql.hashnode.com/'
-
-export async function getHashnodeBlogPosts(limit = 3) {
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  // Retain the older entries when they age out of the publication's RSS window.
+  const posts = new Map<string, BlogPost>(archive.map(post => [post.slug, post]))
   try {
-    const query = `
-      query GetPagePosts($host: String!) {
-        publication(host: $host) {
-          posts(first: ${limit}) {
-            edges {
-              node {
-                id
-                title
-                brief
-                slug
-                dateAdded
-                readTimeInMinutes
-                tags {
-                  name
-                }
-              }
-            }
-          }
-        }
-      }
-    `
-
-    const response = await fetch(HASHNODE_GRAPHQL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query,
-        variables: { host: 'thebuildlog.hashnode.dev' },
-      }),
-      next: { revalidate: 86400 }, // Revalidate once per day
-    })
-
-    if (!response.ok) {
-      console.error('Hashnode API error:', response.statusText)
-      return null
+    const response = await fetch(blogOrigin + '/rss.xml', { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) })
+    if (!response.ok) throw new Error('RSS returned ' + response.status)
+    const feed = await new Parser().parseString(await response.text())
+    for (const item of feed.items) {
+      if (!item.link || !item.title || !item.isoDate) continue
+      const url = new URL(item.link)
+      if (url.origin !== blogOrigin) continue
+      const slug = url.pathname.slice(1)
+      posts.set(slug, { slug, title: item.title, date: item.isoDate, cover: item.enclosure?.url ?? null })
     }
-
-    const data: HashnodeResponse = await response.json()
-    
-    if (!data.data?.publication?.posts?.edges) {
-      return null
-    }
-
-    return data.data.publication.posts.edges.map((edge) => {
-      const post = edge.node
-      return {
-        id: post.id,
-        title: post.title,
-        excerpt: post.brief,
-        slug: post.slug,
-        date: new Date(post.dateAdded).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric',
-        }),
-        readTime: `${post.readTimeInMinutes} min read`,
-        tags: post.tags.map((t) => t.name),
-        url: `https://thebuildlog.hashnode.dev/${post.slug}`,
-      }
-    })
   } catch (error) {
-    console.error('Failed to fetch Hashnode posts:', error)
-    return null
+    console.warn('Using the saved blog archive.', error instanceof Error ? error.message : error)
   }
+  return Array.from(posts.values()).sort((a, b) => b.date.localeCompare(a.date))
 }

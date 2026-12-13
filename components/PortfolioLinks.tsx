@@ -12,7 +12,7 @@ export const portfolioLinks = {
   github: { label: 'GitHub', href: 'https://github.com/imayushsawant', Icon: Github },
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sawant-ayush/', Icon: Linkedin },
   x: { label: 'X', href: 'https://x.com/AyushSawant13', Icon: XIcon },
-  blog: { label: 'Blog', href: 'https://blog.ayushsawant.dev', Icon: BookOpen },
-  resume: { label: 'Resume', href: '/#resume', Icon: FileText },
+  blog: { label: 'Blog', href: '/blog', Icon: BookOpen },
+  resume: { label: 'Resume', href: '/resume', Icon: FileText },
   freelance: { label: 'Freelance', href: '/freelance', Icon: BriefcaseBusiness },
 }

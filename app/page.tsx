@@ -1,34 +1,31 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import TopBar from '@/components/TopBar'
 import ProfileCard from '@/components/ProfileCard'
-import ProfileLinks from '@/components/ProfileLinks'
 import GithubContributions from '@/components/GithubContributions'
-import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
+import BlogPosts from '@/components/BlogPosts'
+import TechStack from '@/components/TechStack'
 import ContactForm from '@/components/ContactForm'
 import FooterLinks from '@/components/FooterLinks'
-import BottomDock from '@/components/BottomDock'
+import LocalGreeting from '@/components/LocalGreeting'
+
+export const revalidate = 3600
 
 export default function Home() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
-      <TopBar />
-      <div className="page-container">
-        <ProfileCard />
-        <ProfileLinks />
-        <GithubContributions />
-        <TechStack />
-        <Projects />
-        <ContactForm />
-        <FooterLinks />
-      </div>
-      <BottomDock />
-    </motion.div>
+    <div className="drawing home-drawing">
+      <ProfileCard />
+      <section className="panel" aria-labelledby="about-heading">
+        <div className="panel-heading"><h2 id="about-heading"><LocalGreeting /></h2></div>
+        <ul className="intro">
+          <li>I’m Ayush Sawant. I build web and mobile applications, from the interface to the services behind it.</li>
+          <li>My work spans full-stack development, generative AI, and distributed systems.</li>
+        </ul>
+      </section>
+      <GithubContributions />
+      <Projects />
+      <BlogPosts featured />
+      <TechStack />
+      <ContactForm />
+      <FooterLinks />
+    </div>
   )
 }

@@ -1,7 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
-
 type TechItem = {
   name: string
   icon: string
@@ -24,11 +20,11 @@ const FRONTEND: TechItem[] = [
   { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', invert: true },
   { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
   { name: 'Electron', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg' },
-  { name: 'Bun', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg' },
 ]
 
 // Backend
 const BACKEND: TechItem[] = [
+  { name: 'Bun', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bun/bun-original.svg' },
   { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
   { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', invert: true },
   { name: 'Socket.IO', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg', invert: true },
@@ -41,7 +37,7 @@ const DATABASES: TechItem[] = [
   { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' },
   { name: 'Prisma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg', invert: true },
   { name: 'Drizzle ORM', icon: 'https://images.opencollective.com/drizzle-orm/9405571/logo/256.png' },
-  { name: 'MySql', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
+  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
   { name: 'Apache Kafka', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg', invert: true },
 ]
 
@@ -55,49 +51,36 @@ const TOOLS: TechItem[] = [
   { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg', invert: true },
 ]
 
-const ALL_TECH = [...LANGUAGES, ...FRONTEND, ...BACKEND, ...DATABASES, ...TOOLS]
+const groups = [
+  { title: 'Languages', tools: LANGUAGES },
+  { title: 'Web & mobile', tools: FRONTEND },
+  { title: 'Backend', tools: BACKEND },
+  { title: 'Data & messaging', tools: DATABASES },
+  { title: 'Tools', tools: TOOLS },
+]
 
 export default function TechStack() {
   return (
-    <section className="section-padding">
-      <motion.h2
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.4 }}
-        className="section-heading font-doto"
-      >
-        Tech Stack
-      </motion.h2>
-
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.5 }}
-        className="tech-grid"
-      >
-        {ALL_TECH.map((tech, i) => (
-          <motion.div
-            key={tech.name}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, delay: 0.5 + i * 0.03 }}
-            title={tech.name}
-            className="relative group"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={tech.icon}
-              alt={tech.name}
-              className={`tech-icon ${tech.invert ? 'tech-icon-invert' : ''}`}
-              loading="lazy"
-            />
-            {/* Tooltip */}
-            <span className="absolute -top-9 left-1/2 hidden -translate-x-1/2 px-2 py-1 rounded text-[0.65rem] font-mono bg-[var(--bg-hover)] border border-[var(--border)] text-[var(--text)] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 sm:block">
-              {tech.name}
-            </span>
-          </motion.div>
+    <section className="panel" id="stack">
+      <div className="panel-heading"><h2>Stack</h2></div>
+      <dl className="stack-list">
+        {groups.map(group => (
+          <div key={group.title}>
+            <dt>{group.title}</dt>
+            <dd>
+              <ul className="tags">
+                {group.tools.map(tool => (
+                  <li key={tool.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={tool.icon} alt="" width={16} height={16} loading="lazy" className={tool.invert ? 'invert-icon' : undefined} />
+                    {tool.name}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </motion.div>
+      </dl>
     </section>
   )
 }

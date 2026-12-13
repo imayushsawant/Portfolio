@@ -1,107 +1,15 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { featuredProjects, projects } from '@/lib/projects'
 import ProjectCard from './ProjectCard'
 
-const PROJECTS = [
-  {
-    title: 'Atten-Dance',
-    date: '07.2026 — ∞',
-    logo: '/atten-dance-logo.svg',
-    description: [
-      'Built and deployed a production attendance analytics platform with 15+ active users and 900+ attendance records in its first two months',
-      'Designed normalized relational data models with PostgreSQL and Drizzle ORM',
-      'Implemented Google OAuth via Better Auth for secure authentication',
-      'Built attendance analytics, skip-limit calculations, recovery planning, and scenario-based attendance prediction',
-    ],
-    tech: ['React', 'TypeScript', 'Express.js', 'PostgreSQL', 'Drizzle ORM', 'Better Auth'],
-    github: 'https://github.com/imayushsawant/atten-dance',
-    demo: 'https://atten-dance.ayushsawant.dev/',
-    screenshots: [
-      { src: '/Attendance/03-dashboard-desktop.png', title: 'Attendance dashboard', caption: 'Review attendance by subject and spot courses that are approaching the minimum.' },
-      { src: '/Attendance/06-scenario-simulator-desktop.png', title: 'Scenario simulator', caption: 'Try out classes you might attend or skip and see how each choice affects your attendance.' },
-      { src: '/Attendance/05-calendar-desktop.png', title: 'Attendance calendar', caption: 'Check recorded attendance against the date of each class.' },
-    ],
-  },
-  {
-    title: 'Polloye',
-    date: '08.2026 — ∞',
-    logo: '/polloye-logo-white.svg',
-    description: [
-      'Built and deployed a full-stack real-time quiz app supporting multi-user live sessions with timed questions and analytics',
-      'Real-time WebSocket communication via Socket.IO with authenticated connections',
-      'Deployed on Azure via Docker, PM2, and Caddy reverse proxy',
-      'Live session management with timed questions, scoring, and post-quiz analytics',
-    ],
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Docker', 'Azure'],
-    github: 'https://github.com/imayushsawant/polloye',
-    demo: 'https://polloye.ayushsawant.dev/',
-    screenshots: [
-      { src: '/Polloye/05-desktop-host-analytics.png', title: 'Host analytics', caption: 'After a live round, see how the room answered each question.' },
-      { src: '/Polloye/03-desktop-quiz-builder.png', title: 'Quiz builder', caption: 'Set the questions, answer choices, images, and time limits for a session.' },
-      { src: '/Polloye/04-mobile-live-quiz.png', title: 'Live question', caption: 'Players submit an answer before the question timer runs out.' },
-    ],
-  },
-  {
-    title: 'Axon',
-    date: '09.2026 — ∞',
-    logo: '/Axon-logo-initial.svg',
-    description: [
-      'TypeScript SDK/npm package for intelligent LLM request routing across OpenAI, Anthropic, and Google Gemini',
-      'Two-stage classification pipeline: heuristic gating plus LLM-based prompt scoring',
-      'Fallback handling for graceful degradation across providers',
-      'Automated eval harness for measuring and optimizing routing accuracy',
-      'Published to npm as axon-llmrouter',
-    ],
-    tech: ['TypeScript', 'Node.js', 'OpenAI', 'Anthropic', 'Google Gemini', 'npm'],
-    github: 'https://github.com/imayushsawant/axon',
-    npm: 'https://www.npmjs.com/package/axon-llmrouter',
-    screenshots: [
-      { src: '/axon/npm-downloads.svg', title: 'npm downloads', caption: 'npm recorded 608 downloads from November 13 to December 12, 2026.' },
-      { src: '/axon/package-listing.png', title: 'Package listing', caption: 'The axon-llmrouter package, as listed on the jsDelivr npm mirror.' },
-    ],
-  },
-  {
-    title: 'Hound Web',
-    date: '11.2026 — ∞',
-    logo: '/logos/hound.svg',
-    description: [
-      'Built a job-search workspace for tracking applications, interview rounds, and follow-ups.',
-      'Connected interview prep notes, checklists, and résumé attachments to individual applications.',
-      'Built a public walkthrough with sample data and a signed-in workspace backed by Supabase.',
-    ],
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'Clerk', 'Cloudflare R2'],
-    github: 'https://github.com/imayushsawant/Hound-Web',
-    demo: 'https://hound.ayushsawant.dev/',
-    screenshots: [
-      { src: '/hound/hound-workspace-applications-desktop.png', title: 'Application tracker', caption: 'Filter applications by stage and open a role to see its history and next steps.' },
-      { src: '/hound/hound-workspace-interview-prep-desktop.png', title: 'Interview prep', caption: 'Keep prep notes and checklists alongside the interview round they belong to.' },
-      { src: '/hound/hound-workspace-overview-desktop.png', title: 'Workspace overview', caption: 'See which interviews, follow-ups, and job board check-ins are coming up.' },
-    ],
-  },
-]
-
-export default function Projects() {
+export default function Projects({ detailed = false }: { detailed?: boolean }) {
   return (
-    <section className="section-padding">
-      <motion.h2
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.6 }}
-        className="section-heading font-doto"
-      >
-        Projects
-      </motion.h2>
-
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.7 }}
-      >
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
-      </motion.div>
+    <section className="panel">
+      <div className="panel-heading">
+        {detailed ? <h1>Projects</h1> : <h2>Featured projects</h2>}
+        {!detailed && <Link className="text-link" href="/projects">All projects <span aria-hidden>→</span></Link>}
+      </div>
+      {(detailed ? projects : featuredProjects).map(project => <ProjectCard key={project.id} project={project} detailed={detailed} />)}
     </section>
   )
 }

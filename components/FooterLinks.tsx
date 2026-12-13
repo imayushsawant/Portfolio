@@ -34,11 +34,11 @@ export default function FooterLinks() {
           
           const CardContent = () => (
             <>
-              <div className="flex justify-between items-start mb-4 text-[var(--text-dim)] group-hover:text-[var(--text)] transition-colors">
+              <div className="flex justify-between items-start mb-4">
                 {link.icon}
                 {isExternal && <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 transition-opacity" />}
               </div>
-              <span className="font-mono text-sm font-medium text-[var(--text)]">{link.label}</span>
+              <span className="font-mono text-sm font-medium">{link.label}</span>
             </>
           )
 
