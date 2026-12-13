@@ -509,7 +509,7 @@ html.light .dock-icon:hover {
   margin-bottom: 6px;
 }
 
-.dock-icon:hover .dock-tooltip {
+.dock-icon:is(:hover, :focus-visible) .dock-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }

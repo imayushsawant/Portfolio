@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Home, FileText, Github, Linkedin, Download, BookOpen, BriefcaseBusiness } from 'lucide-react'
+import { Home, Download } from 'lucide-react'
+import { portfolioLinks } from './PortfolioLinks'
 
 type DockItem = {
   label: string
@@ -11,51 +12,20 @@ type DockItem = {
   onClick?: () => void
 }
 
-// X (Twitter) icon - custom SVG since lucide doesn't have the new X logo
-function XIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  )
-}
-
 const DOCK_ITEMS: DockItem[] = [
   {
     label: 'Home',
     href: '/',
     icon: <Home size={20} />,
   },
-  {
-    label: 'Freelance',
-    href: '/freelance',
-    icon: <BriefcaseBusiness size={20} />,
-  },
-  {
-    label: 'Resume',
-    href: '/#resume',
-    icon: <FileText size={20} />,
-  },
-  {
-    label: 'Blog',
-    href: 'https://blog.ayushsawant.dev',
-    icon: <BookOpen size={20} />,
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/imayushsawant',
-    icon: <Github size={20} />,
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/sawant-ayush/',
-    icon: <Linkedin size={20} />,
-  },
-  {
-    label: 'X',
-    href: 'https://x.com/AyushSawant13',
-    icon: <XIcon />,
-  },
+  ...[
+    portfolioLinks.freelance,
+    portfolioLinks.resume,
+    portfolioLinks.blog,
+    portfolioLinks.github,
+    portfolioLinks.linkedin,
+    portfolioLinks.x,
+  ].map(({ label, href, Icon }) => ({ label, href, icon: <Icon size={20} /> })),
   {
     label: 'Download CV',
     href: '/resume.pdf',
